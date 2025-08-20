@@ -5,21 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2de8a312-878c-442b-91b8-af1b8b362ec0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/components/confirm-dialog.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/components/navigation.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/employee-app.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/i18n/translation.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/pages/employee-editor.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/pages/staff-directory.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/states/repo.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/states/store.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/states/validators.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/styles/main.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/employee-editor.test.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/i18n.test.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/setup.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/staff-directory.test.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/store.test.js" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../employee-management/app.js" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../employee-management/src/components/confirm-dialog.js" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../employee-management/src/components/nav-menu.js" afterDir="false" />
@@ -34,6 +19,7 @@
       <change afterPath="$PROJECT_DIR$/../employee-management/src/styles.css" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../employee-management/src/utils/persistence.js" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../employee-management/src/utils/validation.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,7 +89,7 @@
       <updated>1755672136176</updated>
       <workItem from="1755672138727" duration="728000" />
       <workItem from="1755672907907" duration="4539000" />
-      <workItem from="1755678032441" duration="9468000" />
+      <workItem from="1755678032441" duration="11104000" />
     </task>
     <servers />
   </component>
