@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="2de8a312-878c-442b-91b8-af1b8b362ec0" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/components/confirm-dialog.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/navigation.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/employee-app.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/i18n/translation.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/pages/employee-editor.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/pages/staff-directory.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/states/repo.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/states/store.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/states/validators.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/styles/main.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/employee-editor.test.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/i18n.test.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/setup.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/staff-directory.test.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/store.test.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/app.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/components/confirm-dialog.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/components/nav-menu.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/components/pagination-controls.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/components/view-toggle.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/i18n/i18n.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/pages/employee-form.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/pages/employee-list.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/router/router.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/store/employeesSlice.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/store/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/styles.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/utils/persistence.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../employee-management/src/utils/validation.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="31XYy9wtNxte2d9C5LGpvTFo3dO" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "/Users/omerincirkus/Desktop/employee-app",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "npm.start.executor": "Run",
+    "prettierjs.PrettierConfiguration.Package": "/Users/omerincirkus/Desktop/employee-app/node_modules/prettier",
+    "ts.external.directory.path": "/Users/omerincirkus/Applications/WebStorm.app/Contents/plugins/javascript-plugin/jsLanguageServicesImpl/external",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="start" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="npm.start" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-e03c56caf84a-JavaScript-WS-252.23892.411" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="2de8a312-878c-442b-91b8-af1b8b362ec0" name="Changes" comment="" />
+      <created>1755672136176</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1755672136176</updated>
+      <workItem from="1755672138727" duration="728000" />
+      <workItem from="1755672907907" duration="4539000" />
+      <workItem from="1755678032441" duration="9468000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
