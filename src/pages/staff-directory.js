@@ -73,17 +73,29 @@ class StaffDirectory extends LitElement {
     history.replaceState(null, '', u.toString());
   }
 
-  askDelete(emp) {
-    const dlg = this.renderRoot.querySelector('confirm-dialog');
+  askDelete(emp){
+    let dlg = this.querySelector('confirm-dialog');
+    if(!dlg){
+      dlg = document.createElement('confirm-dialog');
+      this.appendChild(dlg);
+    }
+    const name = `${emp.firstName} ${emp.lastName}`;
     dlg.title = t('areYouSure');
-    dlg.message = t('confirmDelete', `${emp.firstName} ${emp.lastName}`);
+    dlg.message = t('confirmDelete', name) || `Selected Employee record of ${name} will be deleted`;
+    dlg.okText = t('proceed');
+    dlg.cancelText = t('cancel');
+
+    dlg.addEventListener('result', (e)=>{
+      if(e.detail?.ok){
+        store.dispatch(remove(emp.id));
+        this.selected.delete(emp.id);
+        this.requestUpdate();
+      }
+    }, { once:true });
+
     dlg.open = true;
-    const once = (e) => {
-      dlg.removeEventListener('result', once);
-      if (e.detail.ok) store.dispatch(remove(emp.id));
-    };
-    dlg.addEventListener('result', once);
   }
+
 
   header() {
     return html`
@@ -123,125 +135,126 @@ class StaffDirectory extends LitElement {
                  this.page = 1;
                  this.updateQS();
                }} />
-        <a class="btn primary" href="/employees/new">＋ ${t('addNew')}</a>
       </div>
     `;
   }
 
-  table(items) {
+  table(items){
     const allChecked = items.every(i => this.selected.has(i.id));
     const toggleAll = (e) => {
-      if (e.target.checked) {
-        items.forEach(i => this.selected.add(i.id));
-      } else {
-        items.forEach(i => this.selected.delete(i.id));
-      }
+      if(e.target.checked){ items.forEach(i=>this.selected.add(i.id)); }
+      else{ items.forEach(i=>this.selected.delete(i.id)); }
       this.requestUpdate();
     };
     return html`
-      <table class="table" role="table">
-        <colgroup>
-          <col style="width:48px" />
-          <col style="width:12%" />
-          <col style="width:12%" />
-          <col style="width:12%" />
-          <col style="width:12%" />
-          <col style="width:14%" />
-          <col style="width:16%" />
-          <col style="width:10%" />
-          <col style="width:8%" />
-          <col style="width:96px" />
-        </colgroup>
-        <thead>
-        <tr>
-          <th><input type="checkbox" .checked=${allChecked} @change=${toggleAll}></th>
-          <th>${t('firstName')}</th>
-          <th>${t('lastName')}</th>
-          <th>${t('dateOfEmployment')}</th>
-          <th>${t('dateOfBirth')}</th>
-          <th>${t('phone')}</th>
-          <th>${t('email')}</th>
-          <th>${t('department')}</th>
-          <th>${t('position')}</th>
-          <th>${t('actions')}</th>
-        </tr>
-        </thead>
-        <tbody>
-        ${items.map(e => html`
+      <div class="table-wrap">
+        <table class="table" role="table">
+          <thead>
           <tr>
-            <td><input type="checkbox" .checked=${this.selected.has(e.id)}
-                       @change=${ev => {
-                         ev.target.checked ? this.selected.add(e.id) : this.selected.delete(e.id);
-                       }}></td>
-            <td class="td-ellipsis" title=${e.firstName}>${e.firstName}</td>
-            <td class="td-ellipsis" title=${e.lastName}>${e.lastName}</td>
-            <td>${e.doe}</td>
-            <td>${e.dob}</td>
-            <td class="td-ellipsis" title=${e.phone}>${e.phone}</td>
-            <td class="td-ellipsis" title=${e.email}>${e.email}</td>
-            <td>${e.department}</td>
-            <td>${e.position}</td>
-            <td style="display: flex">
-              <a class="btn icon" href="/employees/${e.id}/edit" title=${t('edit')}>${IconEdit()}</a>
-              <button class="btn icon" @click=${() => this.askDelete(e)} title=${t('del')}>${IconTrash()}</button>
-            </td>
+            <th><input type="checkbox" .checked=${allChecked} @change=${toggleAll}></th>
+            <th>${t('firstName')}</th>
+            <th>${t('lastName')}</th>
+            <th>${t('dateOfEmployment')}</th>
+            <th>${t('dateOfBirth')}</th>
+            <th>${t('phone')}</th>
+            <th>${t('email')}</th>
+            <th>${t('department')}</th>
+            <th>${t('position')}</th>
+            <th>${t('actions')}</th>
           </tr>
-        `)}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+          ${items.map(e => html`
+            <tr>
+              <td><input type="checkbox" .checked=${this.selected.has(e.id)}
+                         @change=${ev=>{ ev.target.checked ? this.selected.add(e.id) : this.selected.delete(e.id); }}></td>
+              <td>${e.firstName}</td>
+              <td>${e.lastName}</td>
+              <td>${e.doe}</td>
+              <td>${e.dob}</td>
+              <td>${e.phone}</td>
+              <td>${e.email}</td>
+              <td>${e.department}</td>
+              <td>${e.position}</td>
+              <td style="display:flex;gap:6px">
+                <a class="btn icon" href="/employees/${e.id}/edit" title=${t('edit')}>${IconEdit()}</a>
+                <button class="btn icon" @click=${()=>this.askDelete(e)} title=${t('del')}>${IconTrash()}</button>
+              </td>
+            </tr>
+          `)}
+          </tbody>
+        </table>
+      </div>
     `;
   }
 
-  list(items) {
+
+  list(items){
+    const kv = (k,v) => html`
+      <div class="kv">
+        <div class="k">${k}</div>
+        <div class="v">${v ?? '-'}</div>
+      </div>
+    `;
     return html`
-      <div style="display:grid;gap:12px">
+      <div class="cards-grid">
         ${items.map(e => html`
-          <div class="listitem">
-            <div>
-              <strong>${e.firstName} ${e.lastName}</strong> — ${e.email}
-              <div class="badge">${e.department} / ${e.position}</div>
+          <article class="profile-card">
+            <div class="kv-grid">
+              ${kv(t('firstName'),        e.firstName)}
+              ${kv(t('lastName'),         e.lastName)}
+              ${kv(t('dateOfEmployment'), e.doe)}
+              ${kv(t('dateOfBirth'),      e.dob)}
+              ${kv(t('phone'),            e.phone)}
+              ${kv(t('email'),            e.email)}
+              ${kv(t('department'),       e.department)}
+              ${kv(t('position'),         e.position)}
             </div>
-            <div>
-              <a class="btn icon" href="/employees/${e.id}/edit" title=${t('edit')}>${IconEdit()}</a>
-              <button class="btn icon" @click=${() => this.askDelete(e)} title=${t('del')}>${IconTrash()}</button>
+            <div class="actions">
+              <a class="btn secondary" href="/employees/${e.id}/edit">
+                ${IconEdit()}&nbsp;${t('edit')}
+              </a>
+              <button class="btn primary" @click=${()=>this.askDelete(e)}>
+                ${IconTrash()}&nbsp;${t('del')}
+              </button>
             </div>
-          </div>
+          </article>
         `)}
       </div>
     `;
   }
+
 
   pager(total) {
     const max = Math.max(1, Math.ceil(total / this.perPage));
-    const prev = () => {
-      if (this.page > 1) {
-        this.page--;
-        this.updateQS();
-        this.requestUpdate();
-      }
+
+    const goto = (n) => {
+      this.page = Math.min(Math.max(1, n), max);
+      this.updateQS();
+      this.requestUpdate();
     };
-    const next = () => {
-      if (this.page < max) {
-        this.page++;
-        this.updateQS();
-        this.requestUpdate();
-      }
-    };
-    const nums = Array.from({length: Math.min(5, max)}, (_, i) => i + 1);
+
+    const firstBlock = Math.min(5, max);
+    const nums = Array.from({length: firstBlock}, (_, i) => i + 1);
+
     return html`
-      <div class="pager" style="display:flex;gap:.4rem;align-items:center;justify-content:center;margin-top:16px">
-        <button class="btn ghost" @click=${prev} ?disabled=${this.page <= 1}>‹</button>
+      <div class="pager">
+        <button class="left" @click=${() => goto(this.page - 1)} ?disabled=${this.page <= 1} aria-label="Prev">‹
+        </button>
+
         ${nums.map(n => html`
-          <button class="btn ${this.page === n ? 'primary' : 'ghost'}" @click=${() => {
-            this.page = n;
-            this.updateQS();
-          }}>${n}
-          </button>`)}
-        ${max > 5 ? html`<span class="badge">… ${max}</span>` : ''}
-        <button class="btn ghost" @click=${next} ?disabled=${this.page >= max}>›</button>
+          <button class="page ${this.page === n ? 'active' : ''}" @click=${() => goto(n)}>${n}</button>
+        `)}
+
+        ${max > 5 ? html`<span class="dots">…</span>
+        <button class="page" @click=${() => goto(max)}>${max}</button>` : ''}
+
+        <button class="right" @click=${() => goto(this.page + 1)} ?disabled=${this.page >= max} aria-label="Next">›
+        </button>
       </div>
     `;
   }
+
 
   render() {
     const filtered = search(this.data, this.q);

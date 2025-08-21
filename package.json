@@ -12,7 +12,8 @@
   "dependencies": {
     "@reduxjs/toolkit": "^2.2.3",
     "@vaadin/router": "^2.0.0",
-    "lit": "^3.2.0"
+    "lit": "^3.2.0",
+    "mocha": "^11.7.1"
   },
   "devDependencies": {
     "@open-wc/testing": "^3.2.2",

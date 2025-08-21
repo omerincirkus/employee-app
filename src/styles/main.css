@@ -4,6 +4,7 @@
     --text: #2d3138;
     --muted: #8b93a3;
     --primary: #ff7a59;
+    --secondary: #5b5bb3;
     --primary-weak: #ffd1c2;
     --border: #eceff3;
     --radius: 12px;
@@ -22,7 +23,7 @@ body {
 }
 
 .container {
-    max-width: 1160px;
+    max-width: 1400px;
     margin: auto;
     padding: 24px
 }
@@ -33,7 +34,7 @@ body {
 }
 
 .topbar .inner {
-    max-width: 1160px;
+    max-width: 1400px;
     margin: auto;
     padding: 14px 24px;
     display: flex;
@@ -161,18 +162,18 @@ a.active {
 .btn.primary {
     background: var(--primary);
     color: #fff;
-    font-weight: 600;
-    width: 30%;
+    font-weight: 700
+}
+
+.btn.secondary {
+    background: var(--secondary);
+    color: #fff;
+    font-weight: 700
 }
 
 .btn.ghost {
     background: #fff;
     border: 1px solid var(--border)
-}
-
-.btn[disabled] {
-    opacity: .6;
-    cursor: not-allowed
 }
 
 .btn.icon {
@@ -182,14 +183,15 @@ a.active {
     padding: 6px 8px
 }
 
-.btn.icon:hover {
-    filter: brightness(.95)
+.btn[disabled] {
+    opacity: .6;
+    cursor: not-allowed
 }
 
 .table {
     width: 100%;
     border-collapse: collapse;
-    table-layout: fixed;
+    table-layout: auto;
     background: #fff;
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -200,8 +202,10 @@ a.active {
     border-bottom: 1px solid var(--border);
     padding: 18px 12px;
     text-align: left;
-    vertical-align: middle;
+    vertical-align: top;
     background: #fff;
+    white-space: nowrap;
+
 }
 
 .table th {
@@ -210,14 +214,17 @@ a.active {
     font-size: 14px
 }
 
-.table tr:hover td {
-    background: #fff8f5
+.table tbody td {
+    color: var(--muted)
 }
 
-.table .td-ellipsis {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis
+.table tbody td:nth-child(2),
+.table tbody td:nth-child(3) {
+    color: var(--text)
+}
+
+.table tr:hover td {
+    background: #fff8f5
 }
 
 input[type="checkbox"] {
@@ -226,48 +233,137 @@ input[type="checkbox"] {
     accent-color: var(--primary)
 }
 
-.listitem {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px;
+.cards-grid {
+    display: grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap: 80px;
+}
+
+.profile-card {
+    background: #fff;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    background: #fff
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+.kv-grid {
+    display: grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 18px;
+    margin-bottom: 14px;
+}
+
+.kv .k {
+    color: #b3b8c3;
+    font-weight: 700
+}
+
+.kv .v {
+    font-size: 16px;
+    color: #111
+}
+
+.profile-card .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px
+}
+
+.pager {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 16px 0 8px;
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.pager button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--muted)
+}
+
+.pager button[disabled] {
+    opacity: .4;
+    cursor: default
+}
+
+.pager .right {
+    color: var(--primary)
+}
+
+.pager .page {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #2f3240;
+}
+
+.pager .page.active {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+}
+
+.pager .dots {
+    color: var(--muted)
 }
 
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, .35);
+    background: rgba(11, 18, 32, .45);
     display: flex;
     align-items: center;
-    justify-content: center
+    justify-content: center;
+    z-index: 9999;
 }
 
 .modal {
     background: #fff;
     border-radius: 12px;
-    padding: 18px;
-    min-width: 340px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .25)
-}
-
-.modal h3 {
-    margin: 0 0 8px;
-    color: var(--primary)
+    padding: 16px;
+    width: min(460px, 92vw);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
 }
 
 .modal .actions {
     display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    margin-top: 14px
+    gap: 10px;
+    justify-content: flex-end
 }
 
 @media (max-width: 900px) {
     .toolbar {
         flex-wrap: wrap;
         justify-content: stretch
+    }
+
+    .cards-grid {
+        grid-template-columns:1fr
+    }
+
+    .kv-grid {
+        grid-template-columns:1fr
+    }
+
+    .table-wrap {
+        width: 100%;
+        overflow-x: auto
+    }
+
+    .table {
+        min-width: 900px
     }
 }
